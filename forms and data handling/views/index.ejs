@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <ul>
+      <% if(locals.users) {%> <% users.forEach(user=>{%>
+      <li>
+        ID: <%= user.id %>, NAME: <%= user.firstName %> <%= user.lastName %>,
+        EMAIL: <%= user.email%>, AGE <%= user.age %>, BIO <%= user.bio %>
+      </li>
+      <a href="/<%=user.id%>/update">Update</a>
+      <form action="/<%=user.id%>/delete" method="POST" style="display: inline">
+        <button
+          type="submit"
+          onclick="return confirm('Are you sure to delete this user?')"
+        >
+          Delete
+        </button>
+      </form>
+
+      <% }) %> <%} %>
+    </ul>
+    <form action="/search" method="GET">
+      <label for="search">Search User</label>
+      <input type="text" name="search" id="search" />
+      <button type="submit">Search</button>
+    </form>
+    <a href="/create">Create a user</a>
+  </body>
+</html>

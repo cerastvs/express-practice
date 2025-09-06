@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/stylesheets/indexCss.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>MESSAGING TRIAL</h1>
+    <ul>
+      <% for(i = 0; i < messages.length; i++){ %>
+      <li class="message"> 
+        <h5 class="user"><%=messages[i].user%></h5> 
+        <div class="bubble"><h5><%=messages[i].text%></h5>
+            <h6 class="date"><%= messages[i].added%></h6>
+        </li>
+      </div>
+      <%}%>
+    </ul>
+    <button onclick="window.location.href = 'new'">NEW MESSAGE</button>
+  </body>
+</html>
